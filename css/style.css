@@ -43,6 +43,34 @@ h1 {
   font-size: 14px;
 }
 
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.export-btn {
+  border: 1px solid #0969da;
+  background: #0969da;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.export-btn:hover:not(:disabled) {
+  background: #0757ba;
+}
+
+.export-btn:disabled {
+  border-color: #d0d7de;
+  background: #f6f8fa;
+  color: #8c959f;
+  cursor: not-allowed;
+}
+
 .error {
   color: #cf222e;
   background: #ffebe9;

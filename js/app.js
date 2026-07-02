@@ -3,6 +3,7 @@
   const errorBox = document.getElementById('error-box');
   const tabsEl = document.getElementById('tabs');
   const tableEl = document.getElementById('table-container');
+  const exportBtn = document.getElementById('export-btn');
 
   let state = null; // { sortedKeys, groups, unclassified }
   let activeKey = null;
@@ -31,6 +32,7 @@
     showError('');
     tabsEl.textContent = '';
     tableEl.textContent = '';
+    exportBtn.disabled = true;
 
     const reader = new FileReader();
     reader.onerror = () => showError('파일을 읽는 중 오류가 발생했습니다.');
@@ -43,11 +45,17 @@
         }
         const firstKey = state.sortedKeys[0] || '미분류';
         showClass(firstKey);
+        exportBtn.disabled = false;
       } catch (err) {
         console.error(err);
         showError('파일을 분석할 수 없습니다. 샘플과 동일한 구조(data/main 시트)인지 확인해주세요.');
       }
     };
     reader.readAsArrayBuffer(file);
+  });
+
+  exportBtn.addEventListener('click', () => {
+    if (!state) return;
+    downloadShareableHtml(state);
   });
 })();

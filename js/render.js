@@ -24,12 +24,12 @@ function renderTabs(container, sortedKeys, unclassifiedCount, activeKey, onSelec
   }
 }
 
-function renderClassTable(container, title, students) {
-  container.textContent = '';
+function buildClassTable(title, students) {
+  const wrapper = document.createElement('div');
 
   const heading = document.createElement('h2');
   heading.textContent = `${title} (총 ${students.length}명)`;
-  container.appendChild(heading);
+  wrapper.appendChild(heading);
 
   const table = document.createElement('table');
 
@@ -70,6 +70,12 @@ function renderClassTable(container, title, students) {
     tbody.appendChild(tr);
   }
   table.appendChild(tbody);
+  wrapper.appendChild(table);
 
-  container.appendChild(table);
+  return wrapper;
+}
+
+function renderClassTable(container, title, students) {
+  container.textContent = '';
+  container.appendChild(buildClassTable(title, students));
 }
