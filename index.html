@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학급별 학생 선택 현황</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>학급별 학생 선택 현황</h1>
+    <p class="sub">엑셀 파일(학번/이름/수업 구조)을 업로드하면 학급별로 정리해서 보여줍니다.</p>
+  </header>
+
+  <main>
+    <section class="upload-section">
+      <label for="file-input" class="file-label">엑셀 파일 선택</label>
+      <input type="file" id="file-input" accept=".xlsx,.xls" />
+      <p id="error-box" class="error" hidden></p>
+    </section>
+
+    <nav id="tabs" class="tabs"></nav>
+
+    <section id="table-container" class="table-container"></section>
+  </main>
+
+  <script src="lib/xlsx.full.min.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
